@@ -1,0 +1,1456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Nazareth Baptist Church — a national home for information about the church, its congregations, worship, ministries and annual gatherings.">
+  <meta name="theme-color" content="#173c30">
+  <title>The Nazareth Baptist Church</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #173c30;
+      --green-dark: #102d24;
+      --green-soft: #315747;
+      --cream: #f7f4ec;
+      --cream-dark: #eee9dc;
+      --gold: #b99a5b;
+      --gold-light: #d5bd87;
+      --ink: #202820;
+      --muted: #6e746b;
+      --white: #fffefa;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(16, 45, 36, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .announcement {
+      background: var(--green-dark);
+      color: #f4ead2;
+      text-align: center;
+      padding: 9px 20px;
+      font-size: .72rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 244, 236, .96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23, 60, 48, .10);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: auto;
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+      flex: 0 0 45px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: .59rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 29px);
+    }
+
+    .desktop-nav a {
+      color: var(--green);
+      font-size: .77rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .language-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 2px;
+    }
+
+    .language-switch button.active {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(23, 60, 48, .2);
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 1.4rem;
+      border-radius: 50%;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--green-dark);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu a {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+      color: var(--cream);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold-light);
+    }
+
+    .menu-close {
+      position: absolute;
+      top: 22px;
+      right: 6%;
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .mobile-language {
+      margin-top: 15px;
+      color: var(--gold-light);
+    }
+
+    .mobile-language button {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      background: var(--green-dark);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        url("https://i.ibb.co/MwwPhT9/members-shembe-church-pray-on-top-nhlangakazi-440nw-9307097j.jpg")
+        center 43% / cover no-repeat;
+      opacity: .72;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(12, 34, 27, .94) 0%, rgba(12, 34, 27, .75) 48%, rgba(12, 34, 27, .23) 100%),
+        linear-gradient(0deg, rgba(12, 34, 27, .4), transparent 45%);
+    }
+
+    .hero-content {
+      width: min(1380px, 100%);
+      margin: auto;
+      padding: 105px 8%;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      font-family: var(--serif);
+      font-size: clamp(3.7rem, 8vw, 7.2rem);
+      font-weight: 500;
+      line-height: .92;
+      letter-spacing: -.025em;
+      margin: 28px 0;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: rgba(255,255,255,.84);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 49px;
+      padding: 13px 24px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: .25s ease;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--gold-light);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: white;
+      border-color: rgba(255,255,255,.65);
+    }
+
+    .button-outline:hover {
+      background: white;
+      color: var(--green);
+    }
+
+    .section {
+      padding: 105px 7%;
+    }
+
+    .section-inner {
+      max-width: 1220px;
+      margin: auto;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-heading.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      color: var(--green);
+      font-size: clamp(2.8rem, 5vw, 4.6rem);
+      line-height: .98;
+      font-weight: 500;
+      margin: 18px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.9;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .intro-image {
+      min-height: 510px;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 510px;
+      object-fit: cover;
+    }
+
+    .intro-image::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255,255,255,.55);
+      pointer-events: none;
+    }
+
+    .intro-copy h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4.5vw, 4.4rem);
+      font-weight: 500;
+      color: var(--green);
+      line-height: 1;
+      margin: 20px 0;
+    }
+
+    .intro-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      font-size: .94rem;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: var(--green);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+      margin-top: 10px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .services {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .services .section-heading h2 {
+      color: var(--cream);
+    }
+
+    .services .section-heading p {
+      color: rgba(255,255,255,.68);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 38px 30px;
+      min-height: 245px;
+      border: 1px solid rgba(213,189,135,.4);
+      background: rgba(255,255,255,.035);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,.08);
+    }
+
+    .service-number {
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 2rem;
+      margin: 25px 0 8px;
+    }
+
+    .service-time {
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: rgba(255,255,255,.65);
+      font-size: .82rem;
+      margin-top: 10px;
+    }
+
+    .schedule-note {
+      margin-top: 25px;
+      color: rgba(255,255,255,.65);
+      text-align: center;
+      font-size: .78rem;
+    }
+
+    .ministries {
+      background: var(--cream-dark);
+    }
+
+    .ministry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .ministry-card {
+      background: var(--white);
+      padding: 40px 30px;
+      min-height: 270px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 30px rgba(23,60,48,.04);
+      transition: transform .25s ease;
+    }
+
+    .ministry-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .ministry-symbol {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .ministry-card h3 {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 500;
+      margin: 23px 0 8px;
+    }
+
+    .ministry-card p {
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .pilgrimage {
+      background: var(--white);
+    }
+
+    .pilgrimage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .pilgrimage-image {
+      min-height: 510px;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .pilgrimage-image img {
+      width: 100%;
+      height: 510px;
+      object-fit: cover;
+    }
+
+    .pilgrimage-copy h2 {
+      font-family: var(--serif);
+      color: var(--green);
+      font-size: clamp(3rem, 5vw, 4.7rem);
+      font-weight: 500;
+      line-height: .98;
+      margin: 18px 0;
+    }
+
+    .pilgrimage-copy p {
+      color: var(--muted);
+      margin: 15px 0;
+      font-size: .93rem;
+    }
+
+    .pilgrimage-months {
+      display: flex;
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .month {
+      flex: 1;
+      padding: 18px;
+      border: 1px solid rgba(185,154,91,.5);
+      color: var(--green);
+    }
+
+    .month strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 500;
+    }
+
+    .month span {
+      font-size: .7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .notice {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 18px 20px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .notice strong {
+      color: var(--green);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .explore {
+      background: var(--cream);
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .explore-card {
+      min-height: 190px;
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid rgba(23,60,48,.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .25s ease;
+    }
+
+    .explore-card:hover {
+      background: var(--green);
+      color: var(--cream);
+      transform: translateY(-4px);
+    }
+
+    .explore-card h3 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+    }
+
+    .explore-card span {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--gold);
+    }
+
+    .final-cta {
+      padding: 90px 7%;
+      background: var(--green-dark);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      max-width: 800px;
+      margin: 18px auto;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .final-cta p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+    }
+
+    .site-footer {
+      background: #0b211a;
+      color: rgba(255,255,255,.72);
+      padding: 55px 7% 25px;
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand {
+      max-width: 390px;
+    }
+
+    .footer-brand h3 {
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .footer-links h4 {
+      color: var(--gold-light);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: .82rem;
+      margin: 8px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      max-width: 1220px;
+      margin: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: .72rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1050px) {
+      .desktop-nav {
+        gap: 13px;
+      }
+
+      .desktop-nav a {
+        font-size: .7rem;
+      }
+
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .intro-grid,
+      .pilgrimage-grid {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .desktop-nav,
+      .header-actions .language-switch {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .header-inner {
+        padding: 13px 5%;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+
+      .intro-grid,
+      .pilgrimage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image,
+      .intro-image img {
+        min-height: 390px;
+      }
+
+      .pilgrimage-image,
+      .pilgrimage-image img {
+        min-height: 390px;
+        height: 390px;
+      }
+
+      .service-grid,
+      .ministry-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .explore-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .announcement {
+        font-size: .6rem;
+        letter-spacing: .08em;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+      }
+
+      .brand-name {
+        font-size: 1.08rem;
+      }
+
+      .brand-subtitle {
+        font-size: .5rem;
+      }
+
+      .hero {
+        min-height: 610px;
+      }
+
+      .hero-content {
+        padding: 90px 7%;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.4rem, 16vw, 5rem);
+      }
+
+      .hero p {
+        font-size: .9rem;
+      }
+
+      .section {
+        padding: 75px 7%;
+      }
+
+      .service-grid,
+      .ministry-grid,
+      .explore-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .pilgrimage-months {
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement"
+       data-en="A national home for the Nazareth Baptist Church"
+       data-zu="Ikhaya lesizwe leBandla lamaNazaretha">
+    A national home for the Nazareth Baptist Church
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="The Nazareth Baptist Church home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>
+          <span class="brand-name">The Nazareth Baptist Church</span>
+          <span class="brand-subtitle"
+                data-en="A national church community"
+                data-zu="Umphakathi webandla ezweni lonke">
+            A national church community
+          </span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html" data-en="Home" data-zu="Ikhaya">Home</a>
+        <a href="about.html" data-en="About" data-zu="Ngathi">About</a>
+        <a href="ministries.html" data-en="Ministries" data-zu="Izinhlangano">Ministries</a>
+        <a href="sermons.html" data-en="Sermons" data-zu="Izintshumayelo">Sermons</a>
+        <a href="books.html" data-en="Books" data-zu="Izincwadi">Books</a>
+        <a href="events.html" data-en="Events" data-zu="Imicimbi">Events</a>
+        <a href="church-locator.html" data-en="Find a Church" data-zu="Thola iBandla">Find a Church</a>
+        <a href="contact.html" data-en="Contact" data-zu="Xhumana nathi">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Choose language">
+          <button type="button" class="active" data-lang="en">EN</button>
+          <span>|</span>
+          <button type="button" data-lang="zu">ZU</button>
+        </div>
+
+        <button class="menu-toggle" id="menuOpen" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="menu-close" id="menuClose" aria-label="Close menu">×</button>
+
+    <a href="index.html" data-en="Home" data-zu="Ikhaya">Home</a>
+    <a href="about.html" data-en="About" data-zu="Ngathi">About</a>
+    <a href="ministries.html" data-en="Ministries" data-zu="Izinhlangano">Ministries</a>
+    <a href="sermons.html" data-en="Sermons" data-zu="Izintshumayelo">Sermons</a>
+    <a href="books.html" data-en="Books" data-zu="Izincwadi">Books</a>
+    <a href="events.html" data-en="Events" data-zu="Imicimbi">Events</a>
+    <a href="church-locator.html" data-en="Find a Church" data-zu="Thola iBandla">Find a Church</a>
+    <a href="contact.html" data-en="Contact" data-zu="Xhumana nathi">Contact</a>
+
+    <div class="mobile-language">
+      <button type="button" data-lang="en">EN</button>
+      |
+      <button type="button" data-lang="zu">ZU</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"
+              data-en="Faith · Worship · Community"
+              data-zu="Ukholo · Ukukhonza · Umphakathi">
+          Faith · Worship · Community
+        </span>
+
+        <h1 data-en="The Nazareth Baptist Church"
+            data-zu="iBandla lamaNazaretha">
+          The Nazareth Baptist Church
+        </h1>
+
+        <p data-en="A place to discover the church's history, worship life, ministries and gatherings, and to connect with its congregations across South Africa."
+           data-zu="Indawo yokufunda ngomlando webandla, ukukhonza, izinhlangano nemihlangano yalo, kanye nokuxhumana namabandla alo ezweni lonke.">
+          A place to discover the church's history, worship life, ministries and gatherings, and to connect with its congregations across South Africa.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="about.html" class="button"
+             data-en="Discover the Church"
+             data-zu="Funda ngeBandla">
+            Discover the Church
+          </a>
+
+          <a href="church-locator.html" class="button button-outline"
+             data-en="Find a Congregation"
+             data-zu="Thola iBandla eliseduze">
+            Find a Congregation
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner intro-grid">
+        <div class="intro-image reveal">
+          <img
+            src="https://i.ibb.co/MwwPhT9/members-shembe-church-pray-on-top-nhlangakazi-440nw-9307097j.jpg"
+            alt="Members of the Nazareth Baptist Church gathered in prayer"
+            loading="lazy">
+        </div>
+
+        <div class="intro-copy reveal">
+          <span class="eyebrow"
+                data-en="Welcome"
+                data-zu="Siyanamukela">
+            Welcome
+          </span>
+
+          <h2 data-en="A living history of faith"
+              data-zu="Umlando ophilayo wokholo">
+            A living history of faith
+          </h2>
+
+          <p data-en="The Nazareth Baptist Church, also known as iBandla lamaNazaretha, was founded by Prophet Isaiah Shembe in the early twentieth century. Its history is closely connected with the spiritual and cultural life of communities in KwaZulu-Natal and beyond."
+             data-zu="IBandla lamaNazaretha lasungulwa nguMprofethi u-Isaiah Shembe ekuqaleni kwekhulu lamashumi amabili. Umlando walo uxhumene nempilo yokomoya neyamasiko emiphakathini yaseKwaZulu-Natal nakwezinye izindawo.">
+            The Nazareth Baptist Church, also known as iBandla lamaNazaretha, was founded by Prophet Isaiah Shembe in the early twentieth century. Its history is closely connected with the spiritual and cultural life of communities in KwaZulu-Natal and beyond.
+          </p>
+
+          <p data-en="This website is a national information point for the church community. It brings together information about worship, ministries, gatherings, publications and congregations."
+             data-zu="Le ngosi iyindawo kazwelonke yolwazi ngomphakathi webandla. Ihlanganisa ulwazi ngokukhonza, izinhlangano, imihlangano, izincwadi namabandla.">
+            This website is a national information point for the church community. It brings together information about worship, ministries, gatherings, publications and congregations.
+          </p>
+
+          <a href="about.html" class="text-link"
+             data-en="Read more about the church →"
+             data-zu="Funda kabanzi ngeBandla →">
+            Read more about the church →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <span class="eyebrow"
+                data-en="Worship with us"
+                data-zu="Khonzani nathi">
+            Worship with us
+          </span>
+
+          <h2 data-en="Sabbath Services"
+              data-zu="Izinkonzo zeSabatha">
+            Sabbath Services
+          </h2>
+
+          <p data-en="The national iSabatha service schedule."
+             data-zu="Uhlelo lukazwelonke lwezinkonzo zeSabatha.">
+            The national iSabatha service schedule.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <h3 data-en="Morning Service" data-zu="Inkonzo yasekuseni">Morning Service</h3>
+            <div class="service-time">09:00 – 10:30</div>
+            <p data-en="Morning worship on iSabatha"
+               data-zu="Ukukhonza ekuseni ngeSabatha">
+              Morning worship on iSabatha
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3 data-en="Afternoon Service" data-zu="Inkonzo yasemini">Afternoon Service</h3>
+            <div class="service-time">14:00 – 15:30</div>
+            <p data-en="Afternoon worship on iSabatha"
+               data-zu="Ukukhonza ntambama ngeSabatha">
+              Afternoon worship on iSabatha
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3 data-en="Evening Service" data-zu="Inkonzo yakusihlwa">Evening Service</h3>
+            <div class="service-time">17:00 – 18:00</div>
+            <p data-en="Evening worship on iSabatha"
+               data-zu="Ukukhonza kusihlwa ngeSabatha">
+              Evening worship on iSabatha
+            </p>
+          </article>
+        </div>
+
+        <p class="schedule-note"
+           data-en="These are the nationally confirmed service times."
+           data-zu="Lezi izikhathi zezinkonzo eziqinisekiswe ezweni lonke.">
+          These are the nationally confirmed service times.
+        </p>
+      </div>
+    </section>
+
+    <section class="section ministries">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <span class="eyebrow"
+                data-en="Church organisations"
+                data-zu="Izinhlangano zebandla">
+            Church organisations
+          </span>
+
+          <h2 data-en="Growing together"
+              data-zu="Sikhula ndawonye">
+            Growing together
+          </h2>
+
+          <p data-en="The church includes organisations that bring members together in fellowship and shared participation."
+             data-zu="IBandla linezinhlangano ezihlanganisa amalungu ngobudlelwano nangokubambisana.">
+            The church includes organisations that bring members together in fellowship and shared participation.
+          </p>
+        </div>
+
+        <div class="ministry-grid">
+          <article class="ministry-card reveal">
+            <span class="ministry-symbol">14</span>
+            <h3>Amakhosikazi</h3>
+            <p data-en="The women's organisation. Its gathering takes place on the 14th."
+               data-zu="Inhlangano yabesifazane. Umhlangano wayo uba ngomhla ka-14.">
+              The women's organisation. Its gathering takes place on the 14th.
+            </p>
+          </article>
+
+          <article class="ministry-card reveal">
+            <span class="ministry-symbol">23</span>
+            <h3>Inhlalisuthi</h3>
+            <p data-en="The men's organisation. Its gathering takes place on the 23rd."
+               data-zu="Inhlangano yamadoda. Umhlangano wayo uba ngomhla ka-23.">
+              The men's organisation. Its gathering takes place on the 23rd.
+            </p>
+          </article>
+
+          <article class="ministry-card reveal">
+            <span class="ministry-symbol">25</span>
+            <h3>Amakhosazane</h3>
+            <p data-en="The girls' organisation. Its gathering takes place on the 25th."
+               data-zu="Inhlangano yamantombazane. Umhlangano wayo uba ngomhla ka-25.">
+              The girls' organisation. Its gathering takes place on the 25th.
+            </p>
+          </article>
+        </div>
+
+        <div style="text-align:center; margin-top:35px;">
+          <a href="ministries.html" class="text-link"
+             data-en="Explore the organisations →"
+             data-zu="Bheka izinhlangano →">
+            Explore the organisations →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pilgrimage">
+      <div class="section-inner pilgrimage-grid">
+        <div class="pilgrimage-image reveal">
+          <img
+            src="https://i.ibb.co/MwwPhT9/members-shembe-church-pray-on-top-nhlangakazi-440nw-9307097j.jpg"
+            alt="Pilgrims gathered at Nhlangakazi"
+            loading="lazy">
+        </div>
+
+        <div class="pilgrimage-copy reveal">
+          <span class="eyebrow"
+                data-en="A sacred gathering"
+                data-zu="Umhlangano ongcwele">
+            A sacred gathering
+          </span>
+
+          <h2 data-en="The journey to Nhlangakazi"
+              data-zu="Uhambo oluya eNhlangakazi">
+            The journey to Nhlangakazi
+          </h2>
+
+          <p data-en="Nhlangakazi Mountain, in KwaZulu-Natal near Ndwedwe, holds an important place in the history and pilgrimage traditions of the Nazareth Baptist Church."
+             data-zu="Intaba yaseNhlangakazi, KwaZulu-Natal eduze kwaseNdwedwe, inendawo ebalulekile emlandweni nasemasikweni ohambo olungcwele lweBandla lamaNazaretha.">
+            Nhlangakazi Mountain, in KwaZulu-Natal near Ndwedwe, holds an important place in the history and pilgrimage traditions of the Nazareth Baptist Church.
+          </p>
+
+          <p data-en="The church's annual pilgrimage gatherings take place in January and July, bringing members together in a significant expression of faith and community."
+             data-zu="Imihlangano yohambo olungcwele yonyaka yenzeka ngoMasingana nangoNtulikazi, ihlanganise amalungu ekuboniseni ukholo nobunye bomphakathi.">
+            The church's annual pilgrimage gatherings take place in January and July, bringing members together in a significant expression of faith and community.
+          </p>
+
+          <div class="pilgrimage-months">
+            <div class="month">
+              <strong data-en="January" data-zu="UMasingana">January</strong>
+              <span data-en="Annual gathering" data-zu="Umhlangano waminyaka yonke">Annual gathering</span>
+            </div>
+
+            <div class="month">
+              <strong data-en="July" data-zu="UNtulikazi">July</strong>
+              <span data-en="Annual gathering" data-zu="Umhlangano waminyaka yonke">Annual gathering</span>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong data-en="Event announcements"
+                    data-zu="Izaziso zemihlangano">
+              Event announcements
+            </strong>
+
+            <span data-en="Departure arrangements and exact dates should be confirmed through the relevant official church announcements and congregations."
+                  data-zu="Izinhlelo zohambo nezinsuku eziqondile kufanele ziqinisekiswe ngezaziso ezisemthethweni zebandla nangamabandla afanele.">
+              Departure arrangements and exact dates should be confirmed through the relevant official church announcements and congregations.
+            </span>
+          </div>
+
+          <a href="events.html" class="text-link"
+             data-en="View church gatherings →"
+             data-zu="Bheka imihlangano yebandla →">
+            View church gatherings →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section explore">
+      <div class="section-inner">
+        <div class="section-heading center reveal">
+          <span class="eyebrow"
+                data-en="Explore"
+                data-zu="Hlola">
+            Explore
+          </span>
+
+          <h2 data-en="Discover more"
+              data-zu="Thola okwengeziwe">
+            Discover more
+          </h2>
+
+          <p data-en="Explore the different sections of the church website."
+             data-zu="Hlola izingxenye ezahlukene zale ngosi yebandla.">
+            Explore the different sections of the church website.
+          </p>
+        </div>
+
+        <div class="explore-grid">
+          <a href="about.html" class="explore-card reveal">
+            <h3 data-en="Our History" data-zu="Umlando wethu">Our History</h3>
+            <span data-en="Discover →" data-zu="Funda →">Discover →</span>
+          </a>
+
+          <a href="ministries.html" class="explore-card reveal">
+            <h3 data-en="Organisations" data-zu="Izinhlangano">Organisations</h3>
+            <span data-en="Explore →" data-zu="Hlola →">Explore →</span>
+          </a>
+
+          <a href="sermons.html" class="explore-card reveal">
+            <h3 data-en="Sermons & Teachings" data-zu="Izintshumayelo nezimfundiso">Sermons & Teachings</h3>
+            <span data-en="Listen & learn →" data-zu="Lalela ufunde →">Listen & learn →</span>
+          </a>
+
+          <a href="books.html" class="explore-card reveal">
+            <h3 data-en="Books & Publications" data-zu="Izincwadi">Books & Publications</h3>
+            <span data-en="Browse →" data-zu="Bheka →">Browse →</span>
+          </a>
+
+          <a href="events.html" class="explore-card reveal">
+            <h3 data-en="Events & Gatherings" data-zu="Imicimbi nemihlangano">Events & Gatherings</h3>
+            <span data-en="See what's happening →" data-zu="Bheka okwenzekayo →">See what's happening →</span>
+          </a>
+
+          <a href="church-locator.html" class="explore-card reveal">
+            <h3 data-en="Find a Congregation" data-zu="Thola iBandla">Find a Congregation</h3>
+            <span data-en="Find a church →" data-zu="Thola iBandla →">Find a church →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <span class="eyebrow"
+            data-en="The Nazareth Baptist Church"
+            data-zu="iBandla lamaNazaretha">
+        The Nazareth Baptist Church
+      </span>
+
+      <h2 data-en="A shared place to connect, learn and belong."
+          data-zu="Indawo yokuxhumana, yokufunda neyokuba ndawonye.">
+        A shared place to connect, learn and belong.
+      </h2>
+
+      <p data-en="Explore the church's history, discover its organisations and find information about congregations and gatherings."
+         data-zu="Funda ngomlando webandla, thola izinhlangano zalo nolwazi ngamabandla nemihlangano.">
+        Explore the church's history, discover its organisations and find information about congregations and gatherings.
+      </p>
+
+      <a href="contact.html" class="button"
+         data-en="Get in touch"
+         data-zu="Xhumana nathi">
+        Get in touch
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>The Nazareth Baptist Church</h3>
+        <p data-en="A national information point for the church community, its congregations, worship, organisations and gatherings."
+           data-zu="Indawo kazwelonke yolwazi ngomphakathi webandla, amabandla alo, ukukhonza, izinhlangano nemihlangano.">
+          A national information point for the church community, its congregations, worship, organisations and gatherings.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-en="Explore" data-zu="Hlola">Explore</h4>
+        <a href="about.html" data-en="About the Church" data-zu="NgeBandla">About the Church</a>
+        <a href="ministries.html" data-en="Organisations" data-zu="Izinhlangano">Organisations</a>
+        <a href="events.html" data-en="Events" data-zu="Imicimbi">Events</a>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-en="Connect" data-zu="Xhumana">Connect</h4>
+        <a href="church-locator.html" data-en="Find a Church" data-zu="Thola iBandla">Find a Church</a>
+        <a href="contact.html" data-en="Contact" data-zu="Xhumana nathi">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Nazareth Baptist Church</span>
+      <span data-en="All rights reserved."
+            data-zu="Wonke amalungelo agodliwe.">
+        All rights reserved.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuOpen = document.getElementById("menuOpen");
+    const menuClose = document.getElementById("menuClose");
+
+    function openMenu() {
+      mobileMenu.classList.add("open");
+      mobileMenu.setAttribute("aria-hidden", "false");
+      menuOpen.setAttribute("aria-expanded", "true");
+      document.body.classList.add("menu-open");
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove("open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      menuOpen.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
+    }
+
+    menuOpen.addEventListener("click", openMenu);
+    menuClose.addEventListener("click", closeMenu);
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    // Language switch
+    function setLanguage(language) {
+      document.documentElement.lang = language === "zu" ? "zu" : "en";
+
+      document.querySelectorAll("[data-en][data-zu]").forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+
+      document.querySelectorAll("[data-lang]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.lang === language
+        );
+      });
+
+      try {
+        localStorage.setItem("nazareth-language", language);
+      } catch (error) {
+        // The page still works if browser storage is unavailable.
+      }
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    let savedLanguage = "en";
+
+    try {
+      savedLanguage = localStorage.getItem("nazareth-language") || "en";
+    } catch (error) {
+      savedLanguage = "en";
+    }
+
+    setLanguage(savedLanguage);
+
+    // Reveal animations
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
